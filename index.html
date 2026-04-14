@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIツール10種 役割別 完全使い分けガイド | for Sho</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a;
+  --bg-2:#0f1422;
+  --bg-3:#141a2e;
+  --line:rgba(201,162,77,0.18);
+  --line-strong:rgba(201,162,77,0.4);
+  --gold:#c9a24d;
+  --gold-bright:#e0bc66;
+  --gold-soft:#8a7338;
+  --copper:#b87543;
+  --text:#e8e4d8;
+  --text-dim:#a8a496;
+  --text-mute:#6b6859;
+  --accent-red:#a64545;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Zen Kaku Gothic New','Shippori Mincho',serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.85;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse at top,rgba(201,162,77,0.06),transparent 50%),
+    radial-gradient(ellipse at bottom,rgba(184,117,67,0.04),transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,14,26,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  padding:18px 32px;
+}
+nav .nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nav-brand{
+  font-family:'Shippori Mincho',serif;
+  font-size:15px;letter-spacing:0.15em;
+  color:var(--gold);font-weight:600;
+}
+.nav-brand span{color:var(--text-dim);font-weight:400;margin-left:8px;font-size:11px;letter-spacing:0.2em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;
+  font-size:12px;letter-spacing:0.1em;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold-bright);}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;padding:120px 24px 80px;
+  text-align:center;
+}
+.hero-inner{position:relative;z-index:2;max-width:900px;}
+.hero-eyebrow{
+  font-family:'Shippori Mincho',serif;
+  font-size:13px;letter-spacing:0.4em;
+  color:var(--gold);
+  margin-bottom:32px;
+  display:inline-block;
+  padding:10px 24px;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+}
+.hero h1{
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(36px,7vw,76px);
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:32px;
+  letter-spacing:0.02em;
+}
+.hero h1 .gold{
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold),var(--copper));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero h1 .num{
+  font-size:1.3em;
+  font-weight:800;
+}
+.hero-sub{
+  font-size:16px;
+  color:var(--text-dim);
+  max-width:640px;margin:0 auto 48px;
+  line-height:2;
+}
+.hero-meta{
+  display:flex;gap:40px;justify-content:center;flex-wrap:wrap;
+  padding-top:40px;border-top:1px solid var(--line);
+  max-width:600px;margin:0 auto;
+}
+.hero-meta div{text-align:center;}
+.hero-meta .num-big{
+  font-family:'Shippori Mincho',serif;
+  font-size:36px;color:var(--gold);font-weight:700;
+}
+.hero-meta .label{font-size:11px;color:var(--text-mute);letter-spacing:0.2em;margin-top:4px;}
+
+/* Section base */
+section{
+  padding:120px 24px;
+  position:relative;z-index:1;
+}
+.container{max-width:1100px;margin:0 auto;}
+.section-head{margin-bottom:80px;text-align:center;}
+.section-num{
+  font-family:'Shippori Mincho',serif;
+  font-size:13px;letter-spacing:0.4em;
+  color:var(--gold-soft);
+  margin-bottom:16px;
+}
+.section-title{
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(28px,5vw,46px);
+  font-weight:700;
+  line-height:1.4;
+  margin-bottom:20px;
+}
+.section-title .gold{color:var(--gold);}
+.section-lead{
+  color:var(--text-dim);font-size:15px;
+  max-width:680px;margin:0 auto;line-height:2;
+}
+.divider{
+  width:60px;height:1px;background:var(--gold);
+  margin:0 auto 32px;
+}
+
+/* Map table section */
+.map-section{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.tool-table{
+  width:100%;border-collapse:collapse;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.tool-table th{
+  background:var(--bg-3);
+  font-family:'Shippori Mincho',serif;
+  color:var(--gold);
+  padding:18px 20px;text-align:left;
+  font-size:13px;letter-spacing:0.15em;
+  border-bottom:1px solid var(--line-strong);
+  font-weight:600;
+}
+.tool-table td{
+  padding:20px;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+  vertical-align:top;
+}
+.tool-table tr:last-child td{border-bottom:none;}
+.tool-table .name{
+  font-family:'Shippori Mincho',serif;
+  color:var(--gold-bright);
+  font-weight:600;font-size:15px;white-space:nowrap;
+}
+.tool-table tr:hover{background:rgba(201,162,77,0.03);}
+@media(max-width:760px){
+  .tool-table,.tool-table thead,.tool-table tbody,.tool-table tr,.tool-table th,.tool-table td{display:block;}
+  .tool-table thead{display:none;}
+  .tool-table tr{margin-bottom:20px;border:1px solid var(--line);padding:12px;}
+  .tool-table td{border:none;padding:6px 0;}
+  .tool-table .name{color:var(--gold);font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px;}
+}
+
+/* Tool cards */
+.tool-grid{display:grid;gap:24px;}
+.tool-card{
+  background:linear-gradient(180deg,var(--bg-2),var(--bg-3));
+  border:1px solid var(--line);
+  padding:36px 36px 32px;
+  position:relative;
+  transition:all 0.4s ease;
+}
+.tool-card::before{
+  content:"";position:absolute;top:0;left:0;width:3px;height:0;
+  background:linear-gradient(180deg,var(--gold-bright),var(--copper));
+  transition:height 0.5s ease;
+}
+.tool-card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+.tool-card:hover::before{height:100%;}
+.tool-head{display:flex;align-items:baseline;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+.tool-name{
+  font-family:'Shippori Mincho',serif;
+  font-size:26px;
+  color:var(--gold-bright);
+  font-weight:700;
+}
+.tool-tag{
+  font-size:12px;color:var(--text-mute);
+  letter-spacing:0.15em;
+}
+.tool-body h4{
+  font-family:'Shippori Mincho',serif;
+  font-size:13px;
+  color:var(--gold);
+  letter-spacing:0.1em;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.tool-body h4::before{
+  content:"";width:18px;height:1px;background:var(--gold);
+}
+.tool-body .block{margin-bottom:18px;}
+.tool-body p{color:var(--text-dim);font-size:14px;line-height:1.9;}
+.tool-body .fit{
+  margin-top:18px;padding-top:18px;
+  border-top:1px dashed var(--line);
+  font-size:13px;color:var(--text);
+}
+.tool-body .fit strong{color:var(--gold);font-weight:600;}
+
+/* Usecase section */
+.usecase-section{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.usecase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+.usecase-card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:32px;
+  position:relative;
+}
+.usecase-card .uc-num{
+  font-family:'Shippori Mincho',serif;
+  font-size:11px;letter-spacing:0.3em;
+  color:var(--gold-soft);
+  margin-bottom:8px;
+}
+.usecase-card h3{
+  font-family:'Shippori Mincho',serif;
+  font-size:20px;color:var(--gold-bright);
+  margin-bottom:18px;font-weight:700;
+}
+.usecase-card .flow{
+  font-size:13px;color:var(--text-dim);
+  padding:14px;background:var(--bg-3);
+  border-left:2px solid var(--gold);
+  margin-bottom:10px;
+}
+.usecase-card .flow strong{color:var(--text);}
+
+/* Pairs */
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.pair-card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:28px;
+}
+.pair-card h3{
+  font-family:'Shippori Mincho',serif;
+  font-size:17px;color:var(--gold);
+  margin-bottom:16px;font-weight:600;
+}
+.pair-card ul{list-style:none;}
+.pair-card li{
+  font-size:13px;color:var(--text-dim);
+  padding:8px 0;border-bottom:1px dashed var(--line);
+}
+.pair-card li:last-child{border-bottom:none;}
+.pair-card li strong{color:var(--gold-bright);font-weight:600;}
+
+/* Workflow */
+.workflow-section{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.workflow{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:40px;margin-bottom:32px;
+}
+.workflow h3{
+  font-family:'Shippori Mincho',serif;
+  font-size:22px;color:var(--gold-bright);
+  margin-bottom:8px;font-weight:700;
+}
+.workflow .wf-sub{font-size:12px;color:var(--text-mute);letter-spacing:0.15em;margin-bottom:28px;}
+.steps{display:flex;flex-direction:column;gap:20px;}
+.step{
+  display:flex;gap:24px;
+  padding:20px;
+  background:var(--bg-3);
+  border-left:2px solid var(--gold);
+}
+.step-num{
+  font-family:'Shippori Mincho',serif;
+  font-size:32px;color:var(--gold);
+  font-weight:700;line-height:1;min-width:50px;
+}
+.step-content h4{
+  font-family:'Shippori Mincho',serif;
+  font-size:15px;color:var(--text);
+  margin-bottom:6px;font-weight:600;
+}
+.step-content p{font-size:13px;color:var(--text-dim);line-height:1.8;}
+.step-content .tool-tag{
+  display:inline-block;
+  font-size:11px;color:var(--gold);
+  border:1px solid var(--line-strong);
+  padding:2px 10px;margin-right:6px;margin-top:8px;
+}
+
+/* Score table */
+.score-table{
+  width:100%;border-collapse:collapse;
+  background:var(--bg);border:1px solid var(--line);
+}
+.score-table th{
+  background:var(--bg-3);color:var(--gold);
+  padding:16px 20px;font-size:12px;letter-spacing:0.15em;
+  text-align:left;border-bottom:1px solid var(--line-strong);
+  font-family:'Shippori Mincho',serif;
+}
+.score-table td{
+  padding:18px 20px;border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+.score-table tr:last-child td{border-bottom:none;}
+.score-table .tool-n{
+  font-family:'Shippori Mincho',serif;
+  color:var(--gold-bright);font-weight:600;font-size:15px;
+}
+.score-bar-wrap{display:flex;align-items:center;gap:12px;}
+.score-bar{
+  flex:1;height:6px;background:var(--bg-3);
+  border:1px solid var(--line);position:relative;overflow:hidden;
+  max-width:200px;
+}
+.score-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--copper),var(--gold-bright));
+}
+.score-num{
+  font-family:'Shippori Mincho',serif;
+  color:var(--gold);font-weight:700;font-size:16px;min-width:36px;
+}
+
+/* Recommendation */
+.rec-section{
+  background:linear-gradient(180deg,var(--bg-2),var(--bg));
+  border-top:1px solid var(--line);
+}
+.rec-tier{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:36px;margin-bottom:24px;
+  position:relative;
+}
+.rec-tier::before{
+  content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:4px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--copper));
+}
+.rec-tier h3{
+  font-family:'Shippori Mincho',serif;
+  font-size:22px;color:var(--gold-bright);
+  margin-bottom:6px;font-weight:700;
+}
+.rec-tier .rec-sub{font-size:12px;color:var(--text-mute);letter-spacing:0.15em;margin-bottom:24px;}
+.rec-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.rec-tool{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  padding:18px;
+}
+.rec-tool .rt-name{
+  font-family:'Shippori Mincho',serif;
+  color:var(--gold);font-weight:600;font-size:15px;
+  margin-bottom:6px;
+}
+.rec-tool .rt-desc{font-size:12px;color:var(--text-dim);line-height:1.7;}
+
+/* Final CTA */
+.cta-section{
+  text-align:center;padding:140px 24px;
+  background:radial-gradient(ellipse at center,rgba(201,162,77,0.08),transparent 60%);
+  border-top:1px solid var(--line);
+}
+.cta-section h2{
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(26px,4vw,38px);
+  color:var(--text);
+  margin-bottom:24px;line-height:1.5;
+}
+.cta-section h2 .gold{color:var(--gold);}
+.cta-section p{
+  color:var(--text-dim);font-size:15px;
+  max-width:560px;margin:0 auto;line-height:2;
+}
+
+footer{
+  padding:40px 24px;text-align:center;
+  border-top:1px solid var(--line);
+  background:var(--bg-2);
+}
+footer p{font-size:11px;color:var(--text-mute);letter-spacing:0.2em;}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.9s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">AI TOOLS GUIDE <span>2026</span></div>
+    <ul class="nav-links">
+      <li><a href="#map">役割マップ</a></li>
+      <li><a href="#tools">10ツール詳細</a></li>
+      <li><a href="#usecase">用途別</a></li>
+      <li><a href="#workflow">実践例</a></li>
+      <li><a href="#score">採点</a></li>
+      <li><a href="#rec">結論</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">FOR SHO ─ PERSONAL EDITION</div>
+    <h1>
+      <span class="num gold">10</span>個のAIツールを<br>
+      <span class="gold">役割</span>で使い分ける
+    </h1>
+    <p class="hero-sub">
+      全部を同じように使う必要はない。<br>
+      「調べる」「考える」「記録」「自動化」「デザイン」の5役割に分けて、<br>
+      数個を軸にした方が確実に伸びる。
+    </p>
+    <div class="hero-meta">
+      <div>
+        <div class="num-big">10</div>
+        <div class="label">TOOLS</div>
+      </div>
+      <div>
+        <div class="num-big">5</div>
+        <div class="label">ROLES</div>
+      </div>
+      <div>
+        <div class="num-big">3</div>
+        <div class="label">CORE PICKS</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 全体マップ -->
+<section id="map" class="map-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 01 OVERVIEW ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">全体<span class="gold">マップ</span></h2>
+      <p class="section-lead">何をどのツールに頼むか。まずは一目で分かる役割表から。</p>
+    </div>
+    <div class="reveal">
+      <table class="tool-table">
+        <thead>
+          <tr><th style="width:160px;">ツール</th><th style="width:200px;">一言で役割</th><th>主な得意分野</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Perplexity</td><td>調査特化の検索×AI</td><td>最新情報リサーチ、競合・市場調査、ファクトチェック</td></tr>
+          <tr><td class="name">NotebookLM</td><td>手元資料を深く読むAIノート</td><td>PDF・メモから要約、構造化、スライド叩き台</td></tr>
+          <tr><td class="name">Claude</td><td>長文・思考整理の相棒</td><td>企画書ドラフト、長文要約、契約書・資料読み込み</td></tr>
+          <tr><td class="name">Gemini</td><td>Google連携の万能型</td><td>Web検索、Docs/Slides連携、Gem(カスタムAI)</td></tr>
+          <tr><td class="name">Genspark</td><td>調べながら整理するボード</td><td>Web情報を調査→スライド/レポート化</td></tr>
+          <tr><td class="name">ChatGPT</td><td>万能ライティング&会話</td><td>文章作成全般、プロンプト型化、GPTsで半自動化</td></tr>
+          <tr><td class="name">Plaud</td><td>会議録音→文字起こし→要約</td><td>会議・インタビュー議事録、要点・ToDo抽出</td></tr>
+          <tr><td class="name">Antigravity</td><td>PC操作までやるエージェント</td><td>SNS投稿自動生成、ブラウザ操作、業務自動化</td></tr>
+          <tr><td class="name">Stitch</td><td>UI/LPを作るAIデザイン</td><td>アプリUI・LPワイヤー〜プロトタイプ</td></tr>
+          <tr><td class="name">Dify</td><td>ノーコードAIアプリ基盤</td><td>業務フロー自動化、社内AI、RAGナレッジBot</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10ツール詳細 -->
+<section id="tools">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 02 DEEP DIVE ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">10ツールの<span class="gold">得意・苦手</span></h2>
+      <p class="section-lead">それぞれが何に強く、誰に向いているか。一つずつ見ていく。</p>
+    </div>
+    <div class="tool-grid">
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Perplexity</div>
+          <div class="tool-tag">調査特化エンジン</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>最新ニュース・統計・競合サイトを出典付きで調査。「業界トレンド」「競合のマーケ施策」など一次リサーチに圧倒的に強い。</p></div>
+          <div class="block"><h4>苦手</h4><p>がっつりした長文企画書のドラフト作成。構成は出るが、推敲は他ツールの方が上。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ マーケター、アナリスト、リサーチ担当。競合調査、市場・顧客インサイト収集、ファクトチェック。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">NotebookLM</div>
+          <div class="tool-tag">資料理解専用AI</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>PDFや資料を読み込み、要約・構造化・Q&A・スライド叩き台生成。「自分専用の理解パートナー」を作れる。</p></div>
+          <div class="block"><h4>苦手</h4><p>Web全体からのリサーチ。手元資料がない状態の調査は不向き。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ マーケ担当、コンサル、リサーチ職。調査レポート、社内資料、勉強ノート整理。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Claude</div>
+          <div class="tool-tag">思考整理パートナー</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>長文・難しい文章の理解と要約。企画書・構成案・ストーリー作り。質問を投げ返してくる対話型の思考整理。</p></div>
+          <div class="block"><h4>苦手</h4><p>純粋なWeb検索や日本ローカルの最新ニュースは、Perplexity/Geminiほどではない場合がある。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ 企画職、戦略マーケ、コンサル、法務寄り。企画書ドラフト、ナラティブ作り。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Gemini</div>
+          <div class="tool-tag">Google連携の万能型</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>Google検索 × Docs/Slides/Sheets連携。Canvasによる資料生成。「Gem」でカスタムAIをチーム共有できる。</p></div>
+          <div class="block"><h4>苦手</h4><p>専門的な法務・契約レビューはClaudeの方が評価されやすいケースが多い。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ Google Workspaceを使う企業・個人。日々の調査、レポート、社内共有資料。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Genspark</div>
+          <div class="tool-tag">リサーチ→スライド一気通貫</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>Webで調べながら、整理されたスライド・レポートを生成。「リサーチ＋要約＋スライド叩き台」を一気にやる。</p></div>
+          <div class="block"><h4>苦手</h4><p>細かいプロンプトでの文章推敲や対話型ブレストはChatGPT/Claudeほどではない。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ 競合調査から提案資料作成までを一気に進めたい人。新規事業リサーチ。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">ChatGPT</div>
+          <div class="tool-tag">汎用ライティング</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>汎用的な文章作成・要約・翻訳・ブレスト。GPTsで「自分専用マーケAI」「LP添削AI」を作って型化・半自動化できる。</p></div>
+          <div class="block"><h4>苦手</h4><p>一部の最新Web情報は、Perplexity/Geminiほど出典付きで整理されないことがある。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ ほぼ全員。特にライティング業務のあるマーケ・企画・営業。広告文、ペルソナ作成。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Plaud</div>
+          <div class="tool-tag">会議録音→要約特化</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>会議・インタビュー・商談を録音→自動文字起こし→要約→テンプレ出力。決定事項・タスク抽出、マインドマップ生成まで。</p></div>
+          <div class="block"><h4>苦手</h4><p>音声以外の一般的なチャット質問や、複雑な資料作成。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ 打ち合わせが多いマーケ・営業・PM。オフライン含む議事録、顧客インタビュー整理。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Antigravity</div>
+          <div class="tool-tag">PC操作エージェント</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>ブラウザやPC操作自体をAIに任せる「実務エージェント」。会議資料、SNS投稿、営業資料を自動生成。ターミナルサンドボックス対応。</p></div>
+          <div class="block"><h4>苦手</h4><p>単純な一問一答チャット用途だけなら、他ツールで十分。学習コストもやや高い。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ 自動化志向のマーケター、エンジニア。ブラウザ作業も含めて任せたい業務フロー。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Stitch</div>
+          <div class="tool-tag">AI UIデザイン</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>テキストや音声の指示だけでアプリUI・Webページを生成。無限キャンバスでアイデア整理、複数画面の一括生成、DESIGN.md出力。</p></div>
+          <div class="block"><h4>苦手</h4><p>コードを書かないバックエンドロジックや、ビジネスロジック構築は別ツールが必要。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ マーケ施策用LP、アプリモック、UI案を素早く出したいPM/マーケ。A/Bテスト用LP量産。</div>
+        </div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-head">
+          <div class="tool-name">Dify</div>
+          <div class="tool-tag">ノーコードAIアプリ基盤</div>
+        </div>
+        <div class="tool-body">
+          <div class="block"><h4>得意</h4><p>ノーコードでAIエージェント・チャットボット・ワークフローを構築。自社ナレッジRAG（過去提案書・マニュアル）を使う業務自動化。</p></div>
+          <div class="block"><h4>苦手</h4><p>ただの単発Q&Aや軽い日常利用だけならオーバースペック。</p></div>
+          <div class="fit"><strong>向いている人</strong> ─ チーム・組織で「共通のAIフロー」を持ちたい人。問い合わせ対応Bot、提案書自動ドラフト。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 用途別 -->
+<section id="usecase" class="usecase-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 03 USE CASES ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">用途別<span class="gold">「どれに頼むか」</span></h2>
+      <p class="section-lead">マーケ＋企画の現場で、この場面ならまずこの組み合わせ。</p>
+    </div>
+    <div class="usecase-grid">
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 01</div>
+        <h3>日常の調べもの</h3>
+        <div class="flow"><strong>第一候補：</strong>Perplexity（出典付きで信頼性高い）</div>
+        <div class="flow"><strong>補完：</strong>Gemini / ChatGPT で要約・整理</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 02</div>
+        <h3>市場・競合リサーチ</h3>
+        <div class="flow"><strong>調査：</strong>Perplexity</div>
+        <div class="flow"><strong>整理：</strong>Genspark or Gemini でスライド化</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 03</div>
+        <h3>施策アイデア・企画</h3>
+        <div class="flow"><strong>発散：</strong>ChatGPT でアイデア出し</div>
+        <div class="flow"><strong>深掘り：</strong>Claude で論理・ストーリー構築</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 04</div>
+        <h3>レポート・提案書</h3>
+        <div class="flow"><strong>叩き台：</strong>ChatGPT / Claude / Gemini</div>
+        <div class="flow"><strong>資料取り込み：</strong>NotebookLM / Genspark</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 05</div>
+        <h3>会議・インタビュー要約</h3>
+        <div class="flow"><strong>録音〜要約：</strong>Plaud Note</div>
+        <div class="flow"><strong>整形：</strong>Claude / ChatGPT で再加工</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 06</div>
+        <h3>学習・教材理解</h3>
+        <div class="flow"><strong>深く読む：</strong>NotebookLMで自分専用講師化</div>
+        <div class="flow"><strong>広く学ぶ：</strong>Perplexity → Claudeで噛み砕き</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 07</div>
+        <h3>業務自動化</h3>
+        <div class="flow"><strong>個人レベル：</strong>GPTs / Gem</div>
+        <div class="flow"><strong>チーム規模：</strong>Dify / Antigravity</div>
+      </div>
+
+      <div class="usecase-card reveal">
+        <div class="uc-num">CASE 08</div>
+        <h3>UI・LPプロトタイプ</h3>
+        <div class="flow"><strong>画面生成：</strong>Stitch で一気にビジュアル化</div>
+        <div class="flow"><strong>裏側：</strong>Dify などと接続</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 似ているもの -->
+<section id="similar">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 04 OVERLAP MAP ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">似ているもの／<span class="gold">役割が違うもの</span></h2>
+      <p class="section-lead">機能が被っているグループと、独自ポジションを持つツールを整理。</p>
+    </div>
+    <div class="pair-grid">
+      <div class="pair-card reveal">
+        <h3>調査系</h3>
+        <ul>
+          <li><strong>Perplexity</strong> ─ 検索＋要約の精度と出典重視</li>
+          <li><strong>Gemini</strong> ─ 検索＋Googleサービス連携</li>
+          <li><strong>Genspark</strong> ─ 調査→スライドまで一気通貫</li>
+        </ul>
+      </div>
+      <div class="pair-card reveal">
+        <h3>資料理解・整理系</h3>
+        <ul>
+          <li><strong>NotebookLM</strong> ─ 手元資料特化</li>
+          <li><strong>Genspark</strong> ─ 資料＋Web＋スライド生成</li>
+          <li><strong>Claude</strong> ─ 理解＋思考整理が強い</li>
+        </ul>
+      </div>
+      <div class="pair-card reveal">
+        <h3>ライティング・ブレスト系</h3>
+        <ul>
+          <li><strong>ChatGPT</strong> ─ 汎用性</li>
+          <li><strong>Claude</strong> ─ 長文・論理性・思考パートナー</li>
+          <li><strong>Gemini</strong> ─ Google連携＋マルチモーダル</li>
+        </ul>
+      </div>
+      <div class="pair-card reveal">
+        <h3>自動化・エージェント系</h3>
+        <ul>
+          <li><strong>GPTs / Gem</strong> ─ 個人用カスタムAI</li>
+          <li><strong>Dify</strong> ─ 業務フロー・社内AI基盤</li>
+          <li><strong>Antigravity</strong> ─ PC操作まで含む実務自動化</li>
+        </ul>
+      </div>
+      <div class="pair-card reveal">
+        <h3>会議要約系</h3>
+        <ul>
+          <li><strong>Plaud</strong> ─ 専用デバイス＋アプリで音声特化</li>
+          <li>他チャットAI ─ テキスト前提、専用ワークフローは弱い</li>
+        </ul>
+      </div>
+      <div class="pair-card reveal">
+        <h3>デザイン系（独自）</h3>
+        <ul>
+          <li><strong>Stitch</strong> ─ UI/UXデザイン特化のほぼ独自ポジション</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ワークフロー -->
+<section id="workflow" class="workflow-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 05 WORKFLOWS ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Shoさんの<span class="gold">実践ワークフロー</span></h2>
+      <p class="section-lead">マーケ・企画の現場でそのまま動かせる3つのフロー。</p>
+    </div>
+
+    <div class="workflow reveal">
+      <h3>例1 ─ 新プロダクトのマーケ企画</h3>
+      <div class="wf-sub">RESEARCH → STRUCTURE → IDEATE → DELIVER</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>リサーチ</h4>
+            <p>「◯◯市場 日本 2026 トレンド」「競合◯社の最新キャンペーン」を調査。</p>
+            <div class="tool-tag">Perplexity</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>情報整理</h4>
+            <p>調査キーワードを投げてスライド叩き台を生成。</p>
+            <div class="tool-tag">Genspark</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>企画アイデア</h4>
+            <p>キャンペーン案10個、ペルソナとカスタマージャーニーを発散。有望案はClaudeで深掘りし「上司を説得できるストーリー」に。</p>
+            <div class="tool-tag">ChatGPT</div><div class="tool-tag">Claude</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>提案資料</h4>
+            <p>構成からスライド本文を一気に生成。</p>
+            <div class="tool-tag">Gemini</div><div class="tool-tag">ChatGPT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow reveal">
+      <h3>例2 ─ 顧客インタビューからインサイト抽出</h3>
+      <div class="wf-sub">CAPTURE → ANALYZE → STRUCTURE</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>収集</h4>
+            <p>インタビューを録音→自動文字起こし・要約・マインドマップ生成。</p>
+            <div class="tool-tag">Plaud Note</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>整理</h4>
+            <p>要約と全文を渡して「インサイト20個」「施策案10個」を出す。</p>
+            <div class="tool-tag">Claude</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>抽出</h4>
+            <p>インタビューログを入れて、Q&A形式で「特定トピックの発言だけ集める」。</p>
+            <div class="tool-tag">NotebookLM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow reveal">
+      <h3>例3 ─ 定例レポートの半自動化</h3>
+      <div class="wf-sub">DESIGN → BUILD → SCALE</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>整理</h4>
+            <p>今手作業でやっている週次レポートのフォーマットを定義。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>フロー構築</h4>
+            <p>「データ取得→サマリ作成→テンプレに流し込み」までを自動化。</p>
+            <div class="tool-tag">Dify</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>PC操作の自動化</h4>
+            <p>必要に応じてブラウザからのデータ取得作業まで委任。</p>
+            <div class="tool-tag">Antigravity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 採点 -->
+<section id="score">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 06 SCORING ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">10ツール<span class="gold">100点満点採点</span></h2>
+      <p class="section-lead">「マーケ＋情報収集＋企画＋資料＋将来自動化」用途でのフィット度。</p>
+    </div>
+    <div class="reveal">
+      <table class="score-table">
+        <thead><tr><th style="width:160px;">ツール</th><th>スコア</th><th>コメント</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-n">Perplexity</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:95%"></div></div><div class="score-num">95</div></div></td><td>マーケのリサーチ基盤としてほぼ必須。</td></tr>
+          <tr><td class="tool-n">ChatGPT</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:95%"></div></div><div class="score-num">95</div></div></td><td>文章・ブレスト・型化まで万能。</td></tr>
+          <tr><td class="tool-n">Claude</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:92%"></div></div><div class="score-num">92</div></div></td><td>長文・思考整理・企画の質を上げやすい。</td></tr>
+          <tr><td class="tool-n">NotebookLM</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:90%"></div></div><div class="score-num">90</div></div></td><td>資料・学習・情報整理に特化して相性◎。</td></tr>
+          <tr><td class="tool-n">Plaud</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:90%"></div></div><div class="score-num">90</div></div></td><td>会議・インタビューが多いなら時間削減効果大。</td></tr>
+          <tr><td class="tool-n">Dify</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:90%"></div></div><div class="score-num">90</div></div></td><td>チーム運用・業務自動化に強い。導入コストはやや高め。</td></tr>
+          <tr><td class="tool-n">Gemini</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:88%"></div></div><div class="score-num">88</div></div></td><td>Google連携が強く、Docs/スライド勢には優秀。</td></tr>
+          <tr><td class="tool-n">Genspark</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:87%"></div></div><div class="score-num">87</div></div></td><td>リサーチ＋スライドまで一気に進めたいとき有用。</td></tr>
+          <tr><td class="tool-n">Antigravity</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:85%"></div></div><div class="score-num">85</div></div></td><td>将来の自動化ポテンシャル大。慣れが必要。</td></tr>
+          <tr><td class="tool-n">Stitch</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-fill" style="width:82%"></div></div><div class="score-num">82</div></div></td><td>UI/LP制作ニーズがどれだけあるか次第。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 結論 -->
+<section id="rec" class="rec-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">─ 07 CONCLUSION ─</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Shoさんへの<span class="gold">最終おすすめ</span></h2>
+      <p class="section-lead">3階層に分けて、まず軸にすべきツールから足していく順番。</p>
+    </div>
+
+    <div class="rec-tier reveal">
+      <h3>TIER 1 ─ コア3つ</h3>
+      <div class="rec-sub">毎日使う絶対の軸 / DAILY DRIVERS</div>
+      <div class="rec-tools">
+        <div class="rec-tool"><div class="rt-name">Perplexity</div><div class="rt-desc">調査の起点。出典付きで信頼性が高く、マーケのリサーチ基盤。</div></div>
+        <div class="rec-tool"><div class="rt-name">ChatGPT</div><div class="rt-desc">文章・ブレスト・型化。GPTsで自分専用AIまで作れる。</div></div>
+        <div class="rec-tool"><div class="rt-name">Claude</div><div class="rt-desc">長文・思考整理・企画の質を上げる対話型パートナー。</div></div>
+      </div>
+    </div>
+
+    <div class="rec-tier reveal">
+      <h3>TIER 2 ─ 業務を楽にする+2〜3</h3>
+      <div class="rec-sub">仕事特化で追加 / WORK BOOSTERS</div>
+      <div class="rec-tools">
+        <div class="rec-tool"><div class="rt-name">NotebookLM</div><div class="rt-desc">資料読み込み・学習の生産性を上げる。手元資料特化AI。</div></div>
+        <div class="rec-tool"><div class="rt-name">Plaud</div><div class="rt-desc">会議・インタビューが多いならほぼ必須級。録音→要約まで自動。</div></div>
+        <div class="rec-tool"><div class="rt-name">Gemini / Genspark</div><div class="rt-desc">Google連携重視ならGemini、リサーチ→スライドならGenspark。</div></div>
+      </div>
+    </div>
+
+    <div class="rec-tier reveal">
+      <h3>TIER 3 ─ 自動化・アプリ志向</h3>
+      <div class="rec-sub">「そろそろ自動化」のタイミングで / SCALE PHASE</div>
+      <div class="rec-tools">
+        <div class="rec-tool"><div class="rt-name">Dify</div><div class="rt-desc">社内・チーム向け業務自動化の基盤。RAGで自社ナレッジを活用。</div></div>
+        <div class="rec-tool"><div class="rt-name">Antigravity</div><div class="rt-desc">PC操作まで任せる高度自動化。試したくなったタイミングで。</div></div>
+        <div class="rec-tool"><div class="rt-name">Stitch</div><div class="rt-desc">LPやUIをどんどん試作したくなった時のデザインAI。</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container reveal">
+    <h2>まずは <span class="gold">5つ</span> から始める</h2>
+    <p>
+      Perplexity / ChatGPT / Claude / NotebookLM / Plaud の5つをベースに、<br>
+      実際の1週間の業務でどこにハマるかを観察する。<br>
+      その後、Dify・Antigravity・Stitchを足していく順番が一番自然。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>AI TOOLS GUIDE 2026 ─ PERSONAL EDITION FOR SHO</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
